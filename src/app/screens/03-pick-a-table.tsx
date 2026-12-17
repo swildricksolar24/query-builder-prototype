@@ -12,7 +12,6 @@ import { Hyperlink } from '../../components/Hyperlink/Hyperlink';
 import { Icon } from '../../components/Icon/Icon';
 import { Pipeline } from '../../components/Pipeline/Pipeline';
 import { SearchInput } from '../../components/SearchBar/SearchBar';
-import { Status } from '../../components/Status/Status';
 import { Tag } from '../../components/Tag/Tag';
 import { TwoLineCell } from '../../components/TwoLineCell/TwoLineCell';
 import { findTable, schemas, sourceTables, tablesIn, type SchemaName, type SourceTable, type TableStatus } from '../data/sourceTables';
@@ -120,7 +119,7 @@ export default function PickATable() {
 
         <PageHeader
           title="Solartopps (Test)"
-          status={<Status active>Healthy</Status>}
+          status={<Badge shape="pill" color="green">Healthy</Badge>}
           subtitle={`PostgreSQL · ${schemas.length} schemas · ${sourceTables.length} tables · synced ${synced}`}
           actions={
             <>

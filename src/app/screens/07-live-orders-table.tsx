@@ -7,7 +7,6 @@ import { Dropdown } from '../../components/Dropdown/Dropdown';
 import { Hyperlink } from '../../components/Hyperlink/Hyperlink';
 import { PageTracker } from '../../components/PageTracker/PageTracker';
 import { SearchBar } from '../../components/SearchBar/SearchBar';
-import { Status } from '../../components/Status/Status';
 import { Tabs } from '../../components/Tabs/Tabs';
 import { Tile } from '../../components/Tile/Tile';
 import {
@@ -201,7 +200,7 @@ export function LiveOrdersScreen({ overlay }: LiveOrdersScreenProps) {
       <Page>
         <PageHeader
           title="Orders"
-          status={<Status active>Live</Status>}
+          status={<Badge shape="pill" color="green">Live</Badge>}
           subtitle="Published from the Orders query · synced from Solarsoft 2 min ago"
           actions={
             <>

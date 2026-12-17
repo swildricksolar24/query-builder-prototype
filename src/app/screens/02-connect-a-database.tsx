@@ -14,7 +14,6 @@ import { Message } from '../../components/Message/Message';
 import { Pipeline } from '../../components/Pipeline/Pipeline';
 import { Progress } from '../../components/Progress/Progress';
 import { RadioButton } from '../../components/RadioButton/RadioButton';
-import { Status } from '../../components/Status/Status';
 import { Tag } from '../../components/Tag/Tag';
 import { TextInput } from '../../components/TextInput/TextInput';
 import { TwoLineCell } from '../../components/TwoLineCell/TwoLineCell';
@@ -485,7 +484,7 @@ export default function ConnectADatabaseScreen() {
                     >
                       <Icon name="data" size={20} />
                       <TwoLineCell className={styles.sourceText} title={c.name} description={c.detail} />
-                      <Status active>Healthy</Status>
+                      <Badge shape="pill" color="green">Healthy</Badge>
                     </button>
                   </li>
                 ))}

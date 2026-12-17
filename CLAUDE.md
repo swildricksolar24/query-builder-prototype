@@ -81,7 +81,7 @@ These are built in Volt's style: a CSS Module on Volt tokens, composing Volt com
 | StatusTimeline | `19:2441` | 08's vertical status timeline: one coloured dot per event (teal, green, amber, red, gray) on a gray rail, with a bold title over its "when · who" line. Volt's Timeline runs left to right only. |
 
 Volt gaps the screens work around, to raise in hub360 rather than patch here:
-- Status has only an orange or gray dot, and Tag only teal, so coloured statuses (Approved, Pending, Ready…) use Badge pills. Gray statuses use the black Badge.
+- Status has only an orange or gray dot, and Tag only teal, so coloured statuses (Approved, Pending, Ready, Healthy, Live…) use Badge pills. Gray statuses use the black Badge.
 - Volt has no key icon. Timeline is horizontal only (08 uses StatusTimeline instead). TextInput and Dropdown have no hint prop.
 
 ## Screen 05 behaviour (the query builder)
