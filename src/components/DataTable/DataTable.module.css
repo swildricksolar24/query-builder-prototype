@@ -1,0 +1,147 @@
+/*
+ * Figma "Data Table" (Data Table page): Data Table Header + Data Table Row. A 4px-rounded table with a 0.5px Gray
+ * Stroke/Weaker frame, a Brand Teal Fill/Weaker header, hairline row dividers, a subtle tint on alternate rows, row hover and selected states, and a •••
+ * button that appears on hover.
+ * Doubled classes outrank DataHeader's and DataRow's own fill, height, padding and line, whatever the CSS order.
+ */
+
+/*
+ * Fitting (DataTable.tsx, useFittingColumns): flexible columns shrink toward their minWidth, then columns with a
+ * priority hide; only a table that still doesn't fit scrolls sideways inside its card.
+ */
+.scroll {
+  position: relative;
+  min-width: 0;
+  overflow-x: auto;
+  border-radius: var(--radius-4);
+}
+.table {
+  position: relative;
+  /* useFittingColumns' narrowest width for the shown columns (min-content until it has measured) */
+  min-width: var(--table-min-width, min-content);
+  /* Every row is the card color (Surfaces/Overlay) with 35% of Surfaces/Sunken mixed in */
+  --row-bg: color-mix(in srgb, var(--color-surfaces-sunken) 35%, var(--color-surfaces-overlay));
+}
+/* Figma: a 0.5px (Outline) Gray Stroke/Weaker frame inside the 4px corners, drawn over the rows so it isn't covered
+   by their fills */
+.table::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-4);
+  box-shadow: inset 0 0 0 var(--stroke-width-outline) var(--color-gray-stroke-weaker);
+  pointer-events: none;
+}
+/* 'fill' columns shrink (and wrap) to fit the card before the table scrolls, but not below this width */
+.table [role='cell'][data-wrap] > * {
+  min-width: var(--table-fill-min, 100px); /* layout width, no token */
+}
+
+/*
+ * Header and rows: the table density from DataHeader.module.css, --table-inset at the sides and --table-gap between
+ * cells (24 / 16 by default, 16 / 12 up to 1024px, 12 / 8 up to 767px)
+ */
+.head.head,
+.row.row {
+  gap: var(--table-gap, var(--space-16));
+  padding-inline: var(--table-inset, var(--space-24));
+}
+/*
+ * With the checkbox column, the leading cell is narrowed to its 8px inset + Figma's 20px box (the checkbox's 44px hit
+ * area spills into the gap after it), and the rows start 8px less in, so the box sits exactly --table-inset from the
+ * edge at every density.
+ */
+.table[data-selectable] {
+  --data-leading-width: 28px; /* 8px inset + 20px checkbox; component dimension, no token */
+}
+.table[data-selectable] .head.head,
+.table[data-selectable] .row.row {
+  padding-left: calc(var(--table-inset, var(--space-24)) - var(--space-8));
+}
+.table[data-selectable] :is(.head, .row) > :first-child {
+  min-width: 0;
+}
+
+/* Header (Figma Data Table Header, 3131:247): Brand Teal Fill/Weaker, 16px above and below, and a 2px Gray
+   Stroke/Weaker line under it. 60px; the 32px select-all checkbox makes it 64px, as in Figma. Its items are
+   DataHeader's stretched Header Items (Medium/Bold labels in Gray Text/Strong, the icons on tiles at the far edge). */
+.head.head {
+  min-height: 0;
+  padding-block: var(--space-16);
+  border-radius: 0;
+  background: var(--color-brand-teal-fill-weaker);
+  box-shadow: inset 0 calc(-1 * var(--stroke-width-2)) 0 var(--color-gray-stroke-weaker);
+}
+
+/* Rows: 16px above and below their 36px items = 68px, with a 1px Gray Stroke/Disabled divider */
+.row.row {
+  padding-block: var(--space-16);
+  box-shadow: inset 0 calc(-1 * var(--stroke-width-1)) 0 var(--color-gray-stroke-disabled);
+}
+
+/* Figma Data Table Row State: Striped 2% Gray Fill/Strong, Hover 5%, Selected 8% Brand Teal Fill/Strong */
+.rowWrap {
+  position: relative;
+  background: var(--row-bg);
+  transition: background-color 240ms cubic-bezier(0.2, 0, 0, 1);
+}
+.rowWrap[data-stripe] {
+  background: color-mix(in srgb, var(--color-gray-fill-strong) 2%, var(--row-bg));
+}
+.rowWrap:hover {
+  background: color-mix(in srgb, var(--color-gray-fill-strong) 5%, var(--row-bg));
+}
+.rowWrap:has(> .row[aria-selected='true']) {
+  background: color-mix(in srgb, var(--color-brand-teal-fill-strong) 8%, var(--row-bg));
+}
+/*
+ * Summary row (`summary`, e.g. Stock's Totals, Figma 76:11638): the header's Brand Teal Fill/Weaker and bold values.
+ * It sits outside the row wrappers, so it gets no stripe or hover.
+ */
+.summary.summary {
+  background: var(--color-brand-teal-fill-weaker);
+}
+.summary [role='cell'] {
+  font-weight: 700;
+}
+
+/* Loading (`loading`): skeleton rows on the row background, the table's side inset and the row divider */
+.skeletonRow {
+  padding: var(--space-16) var(--table-inset, var(--space-24));
+  background: var(--row-bg);
+  box-shadow: inset 0 calc(-1 * var(--stroke-width-1)) 0 var(--color-gray-stroke-disabled);
+}
+
+/*
+ * Figma Data Table Row State=Inactive: the checkbox and the cells at 40%; the text stays Gray Text/Strong and the •••
+ * keeps full strength. Opacity has no token; it is the state's own value, as Tile's 50% Disabled is.
+ */
+.rowWrap[data-inactive] .row > [role='cell']:not(:has(> button[aria-label^='More actions'])) {
+  opacity: 0.4; /* Figma "Inactive": the checkbox and cells at 40% */
+}
+
+/* The ••• button appears on hover, on keyboard focus, on a checked row and while the row's menu is open */
+.row button[aria-label^='More actions'] {
+  opacity: 0;
+  transition: opacity 240ms cubic-bezier(0.2, 0, 0, 1);
+}
+.rowWrap:is(:hover, :focus-within, [data-open]) .row button[aria-label^='More actions'],
+.row[aria-selected='true'] button[aria-label^='More actions'],
+.table[data-actions-visible] .row button[aria-label^='More actions'] {
+  opacity: 1;
+}
+
+.empty {
+  padding: var(--space-16) var(--table-inset, var(--space-24));
+  color: var(--color-gray-text-weak);
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-medium);
+  line-height: var(--line-height-medium);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rowWrap,
+  .row button[aria-label^='More actions'] {
+    transition: none;
+  }
+}

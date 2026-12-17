@@ -1,0 +1,8 @@
+node_modules/
+storybook-static/
+dist/
+*.log
+.DS_Store
+.env.local
+.claude/settings.local.json
+.storybook/storybook.lock

@@ -1,0 +1,213 @@
+/*
+ * Values come from the Figma Data Rows* page: Data Rows, Row Item, Tenant Rows*. The Row Item slot holds Tag
+ * "Base / Small" instances, drawn by Volt's Tag (RowSlot), so it has no styles here.
+ */
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--space-12) var(--space-24) var(--space-12) 0;
+  /* Figma: bottom stroke only, 0.5px, Gray Stroke/Weaker. Drawn as an inset shadow. */
+  box-shadow: inset 0 calc(-1 * var(--stroke-width-outline)) 0 var(--color-gray-stroke-weaker);
+}
+
+.leading {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  gap: var(--space-4);
+  padding-left: var(--space-8);
+}
+
+/* ---------- Row Item ---------- */
+
+.item {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  gap: var(--space-4);
+  /*
+   * Figma: 8px padding around 20px text = 36px. Pills (36px) and icons sit in 36px cells without that padding,
+   * so the vertical padding is expressed as a 36px minimum height (component dimension); wrapping cells keep it.
+   */
+  min-height: 36px;
+  padding: 0 var(--space-8);
+  color: var(--color-gray-text-strong);
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-medium);
+  line-height: var(--line-height-medium);
+  font-weight: 400;
+}
+.item[data-align='center'] {
+  justify-content: center;
+  text-align: center;
+}
+.item[data-align='end'] {
+  justify-content: flex-end;
+  text-align: end;
+}
+/* Figma Button Action slot: no side padding, so the button sits flush with the column edge */
+.item[data-flush] {
+  padding-inline: 0;
+}
+
+.value {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  white-space: nowrap;
+}
+.item[data-wrap] {
+  padding-block: var(--space-8);
+}
+.item[data-wrap] .value {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+/*
+ * An element value (a control, link, pill…) takes the cell's full width: a block control (EditableCell, an input)
+ * stretches to the column; inline ones (a pill, a Toggle) keep their size and follow the cell's alignment. It is never
+ * clamped or clipped, so a 44px control and its focus ring show in full.
+ */
+.value[data-fill] {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.item:is([data-wrap], [data-clamp]) .value[data-fill] {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+/* The extra padding of wrapping cells is for wrapped text; a control already brings its own height */
+.item[data-wrap]:has(> .value[data-fill]) {
+  padding-block: 0;
+}
+/*
+ * Flexible columns (a `width` with a `minWidth`): at their preferred width a text value stays on one line; when the
+ * column shrinks it wraps onto up to 2 lines, and the second line ends with an ellipsis if it is still too long.
+ */
+.item[data-clamp] {
+  min-width: 0;
+}
+.item[data-clamp] .value[data-text] {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Status pill (Figma Tag "Small") ---------- */
+
+.pill {
+  --bg: var(--color-semantic-fill-success-weak);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8) var(--space-20);
+  border-radius: var(--radius-40);
+  background: var(--bg);
+  color: var(--color-gray-text-strong);
+  font-size: var(--font-size-medium);
+  line-height: var(--line-height-medium);
+  font-weight: 400;
+  white-space: nowrap;
+}
+.pill[data-tone='info'] {
+  --bg: var(--color-semantic-fill-info-weak);
+}
+.pill[data-tone='warning'] {
+  --bg: var(--color-semantic-fill-warning-weak);
+}
+.pill[data-tone='error'] {
+  --bg: var(--color-semantic-fill-error-weakest);
+}
+.pill[data-tone='neutral'] {
+  --bg: var(--color-gray-fill-weaker);
+}
+
+/* ---------- Avatar (Figma Avatar "Small") ---------- */
+
+.avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  /* Figma Avatar Small size; component dimension, no token */
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: var(--color-gray-text-strong);
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-tiny);
+  line-height: var(--line-height-tiny);
+  font-weight: 700;
+}
+.avatar[data-type='initial'] {
+  background: var(--color-gray-fill-inverse-weak);
+}
+.avatar[data-type='photo'] {
+  /* Figma: Brand Teal Fill/Strong behind the photo */
+  background: var(--color-brand-teal-fill-strong);
+}
+
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- More button ---------- */
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Figma "box" 44x36 */
+  flex: 0 0 44px;
+  height: 36px;
+}
+
+/* Figma shows only the icon; hover, press and focus states are added for the button. */
+.more {
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-4);
+  background: transparent;
+  color: var(--color-gray-fill-strong);
+  cursor: pointer;
+  outline: none;
+}
+/* Figma rotates the vertical "More" icon 90° (a 36x44 instance in the 44x36 box) */
+.moreIcon {
+  transform: rotate(90deg);
+}
+.more:hover {
+  background: var(--color-gray-fill-hover);
+}
+.more:active {
+  background: var(--color-gray-fill-press);
+}
+.more:focus-visible {
+  box-shadow: inset 0 0 0 var(--stroke-width-2) var(--color-brand-teal-stroke-weak);
+}
+
+/* Hover animation (not in Figma): state colors fade in and out instead of switching instantly */
+.more {
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .more {
+    transition: none;
+  }
+}

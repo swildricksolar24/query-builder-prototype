@@ -1,0 +1,375 @@
+/*
+ * Values come from the Figma "- List View" page (List Item / Default, Icon, Avatar, Tree, Checkbox, Category,
+ * List View, Tree List) and, for the `selector` appearance, the "Dropdown Selector" and
+ * "Dropdown Holder" sets on the Drop Down - Selector page.
+ */
+
+/* ---------- Container (List View / Tree List / Dropdown Holder) ---------- */
+
+.listbox {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-medium);
+  line-height: var(--line-height-medium);
+  font-weight: 400;
+  outline: none;
+}
+
+/*
+ * List View (433:1231, Nov 2026): a panel. A 16px inset, rows 8px apart, 12px corners, Surfaces/Overlay with the Drop
+ * Shadow effect. The rows inside are restyled further down ("List View rows"). Tree List stays edge to edge.
+ */
+.listbox[data-appearance='list']:not([data-tree]) {
+  gap: var(--space-8);
+  padding: var(--space-16);
+  border-radius: var(--radius-12);
+  background: var(--color-surfaces-overlay);
+  box-shadow: var(--shadow-drop);
+}
+.listbox[data-appearance='list']:not([data-tree]) :is(.group, .groupWrap) {
+  gap: var(--space-8);
+}
+
+/* Dropdown Holder: rows sit directly on the overlay surface, 8px apart (the Menu Options spacing, Figma Nov 2026) */
+.listbox[data-appearance='selector'] {
+  gap: var(--space-8);
+  background: var(--color-surfaces-overlay);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stroke-width-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.groupWrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stroke-width-1);
+}
+
+.empty {
+  padding: var(--space-12);
+  color: var(--color-gray-text-weak);
+  background: var(--color-surfaces-overlay);
+}
+
+/* ---------- Item ---------- */
+
+.item {
+  --bg: var(--color-surfaces-overlay);
+  --fg: var(--color-gray-text-strong);
+  --icon: var(--color-gray-fill-strong);
+  --ring: transparent;
+  --ring-w: 0px;
+
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-12);
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: inset 0 0 0 var(--ring-w) var(--ring);
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-medium);
+  line-height: var(--line-height-medium);
+  font-weight: 400;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+}
+.item[data-type='tree'] {
+  gap: var(--space-4);
+}
+/* Nested tree rows: one chevron slot (24px icon + 4px gap) per level, so labels line up */
+.item[data-appearance='list'][data-level] {
+  padding-left: calc(var(--space-12) + var(--level) * (var(--space-24) + var(--space-4)));
+}
+
+.label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/*
+ * Not in Figma: an option's `hint`, a short line under its label (e.g. why a disabled action is off). Small Regular in
+ * Gray Text/Weak, so it stays readable on a disabled option whose label fades to Gray Text/Disabled. It may wrap.
+ */
+.labelStack {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.hint {
+  color: var(--color-gray-text-weak);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  font-weight: 400;
+  white-space: normal;
+  /* A menu sizes to its content: a hint widens it to fit on one line, up to 256px, then wraps */
+  width: max-content;
+  max-width: var(--space-256);
+}
+
+.icon {
+  color: var(--icon);
+}
+.spacer {
+  flex: none;
+  /* Icon slot sizes (20 / 24px) are component dimensions with no token */
+  width: 24px;
+  height: 24px;
+}
+.spacer[data-size='20'] {
+  width: 20px;
+  height: 20px;
+}
+
+/* List states (List Item / *): Hover Brand Teal Fill/Weaker, Press Surfaces/Sunken, Focus Surfaces/Raised */
+.item[data-appearance='list']:not([aria-disabled='true'], [data-error]):hover {
+  --bg: var(--color-brand-teal-fill-weaker);
+}
+/* The `menu` frame keeps its own hover (unchanged): Surfaces/Raised, or the Dropdown popup's Gray Fill/Hover */
+:where(.listbox[data-menu]) .item[data-appearance='list']:not([aria-disabled='true']):hover {
+  --bg: var(--color-surfaces-raised);
+}
+.item[data-appearance='list']:focus-visible {
+  --bg: var(--color-surfaces-raised);
+}
+.item[data-appearance='list']:active {
+  --bg: var(--color-surfaces-sunken);
+}
+/* Not in Figma: a selected row in a single-select list */
+.item[data-appearance='list'][aria-selected='true']:not([data-type='checkbox']) {
+  --bg: var(--color-brand-teal-fill-weaker);
+}
+.item[data-error] {
+  --bg: var(--color-semantic-fill-error-weakest);
+  --fg: var(--color-semantic-text-error);
+  --icon: var(--color-semantic-fill-error-strongest);
+}
+.item[aria-disabled='true'] {
+  --bg: var(--color-gray-fill-disabled);
+  --fg: var(--color-gray-text-disabled);
+  --icon: var(--color-gray-fill-disabled);
+  cursor: not-allowed;
+}
+/* List Item / Avatar and / Tree › Disabled: the avatar and the chevron are at 50% layer opacity (Figma, no token) */
+.item[data-type='avatar'][data-appearance='list'][aria-disabled='true']:not(.listbox[data-menu] *) .avatar,
+.item[data-type='tree'][data-appearance='list'][aria-disabled='true']:not(.listbox[data-menu] *) .icon {
+  opacity: 0.5;
+}
+
+/* ---------- Checkbox item: a decorative 24px box (the option carries the state) ---------- */
+
+/* :where keeps this below the error and disabled colors */
+.item:where([data-type='checkbox'][data-appearance='list']) {
+  --fg: var(--color-gray-text-weak);
+}
+.box {
+  --box-bg: var(--color-gray-fill-weaker);
+  --check: var(--color-gray-fill-strong);
+  display: inline-flex;
+  flex: none;
+  /* Checkbox / Small box size */
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-4);
+  background: var(--box-bg);
+}
+.check {
+  color: var(--check);
+  visibility: hidden;
+}
+.item[aria-selected='true'] .check {
+  visibility: visible;
+}
+.item[data-error] .box {
+  --box-bg: var(--color-semantic-fill-error-weakest);
+  --check: var(--color-semantic-fill-error-strongest);
+}
+.item[aria-disabled='true'] .box {
+  --box-bg: var(--color-gray-fill-disabled);
+  --check: var(--color-gray-fill-disabled);
+}
+
+/* ---------- Avatar ---------- */
+
+.avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  /* Avatar sizes (Figma Avatar Small 32px, Large 50px) are component dimensions */
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-brand-teal-fill-strong);
+  /* Figma uses Foundation/Solid/White for text on brand fills; there is no semantic token */
+  color: var(--color-foundation-solid-white);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  font-weight: 700;
+}
+.avatar[data-size='50'] {
+  width: 50px;
+  height: 50px;
+  font-size: var(--font-size-large);
+  line-height: var(--line-height-large);
+  box-shadow: inset 0 0 0 var(--stroke-width-2) var(--color-brand-teal-stroke-weak);
+}
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/*
+ * ---------- Menu frame (`menu`): the row ••• menu's spacing (ContextMenu.module.css) ----------
+ * A 16px inset on a 12px-rounded Surfaces/Overlay panel; rows 8px by 12px with 8px corners, so the hover fill sits
+ * inside the panel, and 8px between rows (Figma Context Menu, Spacing/8); no 1px dividers. The doubled class beats the
+ * ListViews rule above.
+ */
+.listbox.listbox[data-menu] {
+  gap: var(--space-8);
+  padding: var(--space-16);
+  border-radius: var(--radius-12);
+  background: var(--color-surfaces-overlay);
+  box-shadow: none;
+}
+.listbox[data-menu] .group,
+.listbox[data-menu] .groupWrap {
+  gap: var(--space-8);
+}
+.listbox[data-menu] .item,
+.listbox[data-menu] .empty {
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-8);
+}
+/*
+ * Figma Drop Down Menu (Nov 24, 2026): a 1px Gray Stroke/Weakest (5%) line centered in the 8px gap under each option
+ * but the last, so the options read as separate rows. It's drawn beside the row, so the row's hover, selected and
+ * disabled fills don't change.
+ */
+.listbox[data-menu] .item {
+  position: relative;
+}
+.listbox[data-menu] .item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc((var(--space-8) + var(--stroke-width-1)) / -2);
+  height: var(--stroke-width-1);
+  background: var(--color-gray-stroke-weakest);
+  pointer-events: none;
+}
+/* A disabled option looks like Figma Menu Item State=Disabled: no fill; text and icons in Gray Fill/Disabled */
+.listbox[data-menu] .item[aria-disabled='true'] {
+  --bg: transparent;
+  --fg: var(--color-gray-fill-disabled);
+  --icon: var(--color-gray-fill-disabled);
+}
+.listbox[data-menu] .category {
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-8);
+  background: var(--color-gray-fill-weaker);
+}
+
+/* ---------- Category ---------- */
+
+.category {
+  padding: var(--space-12);
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-medium);
+  line-height: var(--line-height-medium);
+  /* Gray Fill/Weaker is translucent; in Figma it sits on the page, so lay it over Surfaces/Base */
+  background: linear-gradient(var(--color-gray-fill-weaker), var(--color-gray-fill-weaker)), var(--color-surfaces-base);
+  /* Figma: Gray Text/Weak */
+  color: var(--color-gray-text-weak);
+}
+
+/*
+ * ---------- List View rows (433:1231): the List Item instances inside the List View panel ----------
+ * Figma overrides each row to 8px by 12px with 8px corners, no fill (the panel shows through) and Large/Regular text:
+ * 40px rows (48px with an avatar). The states keep the List Item colors above. A lone ListBoxItem, outside a ListBox,
+ * still draws the List Item component itself (12px all round, Medium/Regular, Surfaces/Overlay). :where keeps these at
+ * one class, below the state rules; the `menu` frame and Tree List keep their own rows.
+ */
+:where(.listbox[data-appearance='list']:not([data-tree], [data-menu])) :is(.item, .empty) {
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-8);
+  font-size: var(--font-size-large);
+  line-height: var(--line-height-large);
+}
+:where(.listbox[data-appearance='list']:not([data-tree], [data-menu])) .item {
+  --bg: transparent;
+}
+/* Not in the List View set (it has no Category type now): group headings take the row shape, as in the menu frame */
+:where(.listbox[data-appearance='list']:not([data-tree], [data-menu])) .category {
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-8);
+  background: var(--color-gray-fill-weaker);
+}
+
+/* ---------- Selector appearance (Dropdown Selector rows) ---------- */
+
+/*
+ * Dropdown Selector rows, restyled in Figma (Nov 2026) to the Menu Options / Default rule: 8 x 12px rows with 8px
+ * corners, no divider lines, Gray Fill/Hover on hover. They keep Medium/Regular text: the selector and autocomplete
+ * lists are dense, an exception to the menu rule's Large text.
+ */
+.item[data-appearance='selector'] {
+  --bg: transparent;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-8);
+}
+.item[data-appearance='selector']:is(:hover, :focus-visible) {
+  --bg: var(--color-gray-fill-hover);
+}
+/* Not in Figma: press and keyboard focus for selector rows */
+.item[data-appearance='selector']:active {
+  --bg: var(--color-gray-fill-press);
+}
+.item[data-appearance='selector']:focus-visible {
+  --ring: var(--color-gray-stroke-weaker);
+  --ring-w: var(--stroke-width-2);
+}
+.item[data-appearance='selector'][aria-selected='true']:not([data-type='checkbox']) {
+  --bg: var(--color-brand-teal-fill-weaker);
+}
+/* State=Indent / Indent Hover: the same row, 40px in */
+.item[data-appearance='selector'][data-level] {
+  padding-left: var(--space-40);
+}
+.item[data-appearance='selector'][aria-disabled='true'] {
+  --bg: var(--color-gray-fill-disabled);
+}
+
+/* Hover animation (not in Figma): state colors fade in and out instead of switching instantly */
+.item,
+.icon,
+.box {
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .item,
+  .icon,
+  .box {
+    transition: none;
+  }
+}

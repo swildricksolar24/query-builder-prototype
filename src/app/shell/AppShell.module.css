@@ -1,0 +1,89 @@
+/* Shell: Volt Header, then the body (Tier 1 rail, Tier 2 menu, page), full viewport height. */
+.shell {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  /* one column as wide as the window: wide page content scrolls inside the page instead of widening the shell */
+  grid-template-columns: minmax(0, 1fr);
+  height: 100vh;
+  background: var(--color-surfaces-raised);
+}
+
+/* As in hub360's shell under 1280px: the header's sides use space-24 instead of Header's space-48 */
+.header.header {
+  padding-inline: var(--space-24);
+}
+
+.body {
+  display: flex;
+  min-height: 0;
+}
+
+.tier1,
+.tier2 {
+  flex: none;
+  overflow-y: auto;
+}
+.tier1 {
+  background: var(--color-surfaces-base);
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Breadcrumb bar (the Figma v2/TopBar's breadcrumb and environment), over the page */
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-12) var(--space-24);
+  background: var(--color-surfaces-base);
+  box-shadow: inset 0 calc(var(--stroke-width-1) * -1) 0 0 var(--color-gray-stroke-weaker);
+}
+.breadcrumb {
+  flex: 1;
+  min-width: 0;
+}
+.env {
+  flex: none;
+}
+
+.page {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+/* Phone view (the prototype's own; the design is web only): the document scrolls and the rails open as a drawer */
+@media (max-width: 899px) {
+  .shell {
+    height: auto;
+    min-height: 100vh;
+  }
+  .header.header {
+    padding-inline: var(--space-16);
+  }
+  .crumbs {
+    padding: var(--space-8) var(--space-16);
+  }
+  .page {
+    overflow: visible;
+  }
+}
+
+.drawerScrim {
+  z-index: 30;
+}
+.drawer {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 31;
+  display: flex;
+  max-width: 100%;
+  background: var(--color-surfaces-base);
+  box-shadow: var(--shadow-drop);
+}

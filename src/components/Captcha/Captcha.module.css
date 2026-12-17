@@ -1,0 +1,13 @@
+/* Values come from the Figma "Captcha" set (544:60). */
+.captcha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-10);
+  box-sizing: border-box;
+  /* Widget width is a component dimension (280px in Figma) */
+  width: 280px;
+  padding: var(--space-12) var(--space-24);
+  background: var(--color-surfaces-base);
+  box-shadow: inset 0 0 0 var(--stroke-width-2) var(--color-gray-stroke-strong);
+}

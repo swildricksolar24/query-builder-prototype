@@ -1,0 +1,78 @@
+/*
+ * Figma "Footer" (Components / Navigation › - Footer, 1544:2832): Surfaces/Base with a 1px Gray Stroke/Disabled line
+ * on top, 12/24 padding, 42px tall. Copyright, version and links are all Small/Regular Gray Text/Strong (Figma,
+ * Nov 2026); the "|" separators are Gray Text/Disabled.
+ */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-24);
+  padding: var(--space-12) var(--space-24);
+  background: var(--color-surfaces-base);
+  box-shadow: inset 0 var(--stroke-width-1) 0 0 var(--color-gray-stroke-disabled);
+  color: var(--color-gray-text-strong);
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  font-weight: 400;
+}
+
+.copyright,
+.version {
+  margin: 0;
+}
+/*
+ * The version is centered between the copyright and the links (not on the footer): the copyright and the links keep
+ * their own one-line width, and the version takes all the space between them with its text centered, 24px from each.
+ * Figma only approximates this with a fixed-width copyright box. The app shell's 1024px minimum leaves ample room
+ * (about 812px used).
+ */
+.copyright,
+.nav {
+  flex: none;
+  white-space: nowrap;
+}
+.version {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.links {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.links li + li::before {
+  content: '|';
+  margin: 0 var(--space-4);
+  color: var(--color-gray-text-disabled);
+}
+
+.link {
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--radius-4);
+  outline: none;
+}
+.link:hover {
+  text-decoration: underline;
+}
+.link:focus-visible {
+  box-shadow: 0 0 0 var(--stroke-width-2) var(--color-gray-stroke-weak);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

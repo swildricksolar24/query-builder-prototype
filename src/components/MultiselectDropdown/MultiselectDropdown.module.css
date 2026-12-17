@@ -1,0 +1,114 @@
+/* Values come from the Figma "Multiselect Dropdown*" set (Default, Active, Active Hover, Active Selected, Selected). */
+.root {
+  position: relative;
+  width: 100%;
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-medium);
+  line-height: var(--line-height-medium);
+  font-weight: 400;
+}
+
+/* "Text Input": square corners in Figma */
+.field {
+  --bg: var(--color-gray-fill-weaker);
+  --ring: transparent;
+  --ring-w: 0px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-12);
+  background: var(--bg);
+  box-shadow: inset 0 0 0 var(--ring-w) var(--ring);
+  cursor: pointer;
+}
+/* Selected: chips inside, 8px padding */
+.field[data-has-value] {
+  padding: var(--space-8);
+}
+
+.chips {
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trigger {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  align-self: stretch;
+  gap: var(--space-12);
+  min-width: 24px; /* room for the chevron; a component dimension */
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-gray-text-weak);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+}
+.field[data-has-value] .trigger {
+  justify-content: flex-end;
+  padding-right: var(--space-4);
+}
+.chevron {
+  color: var(--color-gray-fill-weak);
+  transition: transform 120ms ease;
+}
+.trigger[aria-expanded='true'] .chevron {
+  transform: rotate(180deg);
+}
+
+/* Not in Figma: hover, press and focus on the field */
+.field:hover {
+  --bg: var(--color-gray-fill-hover);
+}
+.field:active {
+  --bg: var(--color-gray-fill-press);
+}
+.field:has(.trigger:focus-visible) {
+  --ring: var(--color-gray-stroke-weaker);
+  --ring-w: var(--stroke-width-4);
+}
+.root[data-disabled] .field {
+  --bg: var(--color-gray-fill-disabled);
+  cursor: not-allowed;
+}
+.root[data-disabled] :is(.trigger, .chevron) {
+  color: var(--color-gray-text-disabled);
+  cursor: not-allowed;
+}
+
+/* Menu Options / Default (design-system.md usage rule 10): 4px below the field, the drop shadow and no outline */
+.popup {
+  position: absolute;
+  top: calc(100% + var(--space-4));
+  left: 0;
+  right: 0;
+  z-index: 10;
+  /* Four 40px checkbox rows, 8px apart, inside the ••• menu frame's 16px inset (ListBox `menu`); a component dimension with no token */
+  max-height: calc(160px + 3 * var(--space-8) + 2 * var(--space-16));
+  overflow-y: auto;
+  border-radius: var(--radius-12);
+  background: var(--color-surfaces-overlay);
+  box-shadow: var(--shadow-drop);
+}
+
+/* Hover animation (not in Figma): state colors fade in and out instead of switching instantly */
+.field {
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .field {
+    transition: none;
+  }
+}

@@ -1,0 +1,47 @@
+/* Figma "Breadcrumb › Parts / Default" (1537:1525, 1537:1545): Tiny/Medium, Gray Text/Weak, Gray Fill/Weak icons */
+.breadcrumb {
+  color: var(--color-gray-text-weak);
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-tiny);
+  line-height: var(--line-height-tiny);
+  font-weight: 500;
+}
+.breadcrumb :is(.home, .separator) {
+  color: var(--color-gray-fill-weak);
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+}
+
+.home {
+  display: inline-flex;
+}
+
+.link {
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--radius-4);
+  outline: none;
+}
+.link:hover .label,
+.link.label:hover {
+  text-decoration: underline;
+}
+.link:focus-visible {
+  box-shadow: 0 0 0 var(--stroke-width-2) var(--color-gray-stroke-weak);
+}
+
+.label {
+  white-space: nowrap;
+}

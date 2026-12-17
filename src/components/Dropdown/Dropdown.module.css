@@ -1,0 +1,376 @@
+/*
+ * Values come from the Figma "Drop Down Label" (Default, chips) sets and the three drop down button pages (Drop Down
+ * Button, Drop Down Icon Button, Drop Down Icon + Label Button), each in Large / Medium / Small.
+ */
+.dropdown {
+  --bg: var(--color-gray-fill-weaker);
+  --fg: var(--color-gray-text-strong);
+  --icon: var(--color-gray-fill-strong);
+  --ring: transparent;
+  --ring-w: 0px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-medium);
+  line-height: var(--line-height-medium);
+  font-weight: 400;
+}
+.dropdown[data-variant='field'] {
+  width: 100%;
+}
+.dropdown:not([data-variant='field']) {
+  display: inline-flex;
+  align-items: flex-start;
+}
+
+.label,
+.error {
+  margin: 0;
+  padding: 0 var(--space-4);
+}
+.label {
+  color: var(--color-gray-text-weak);
+}
+.error {
+  color: var(--color-semantic-text-error);
+}
+.dropdown[data-disabled] .label {
+  color: var(--color-gray-text-disabled);
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.anchor {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Trigger ---------- */
+
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+  width: 100%;
+  border: 0;
+  border-radius: var(--radius-12);
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: inset 0 0 0 var(--ring-w) var(--ring);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+}
+.value {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-width: 0;
+}
+.text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.icon,
+.chevron {
+  color: var(--icon);
+}
+.chevron {
+  transition: transform 120ms ease;
+}
+.trigger[aria-expanded='true'] .chevron {
+  transform: rotate(180deg);
+}
+
+/*
+ * field: Drop Down Button + Label › Default (481:856). Since Nov 24, 2026 its box is a Drop Down Button Medium: 12px
+ * all round, 8px before the chevron, Medium/Semi-Bold in Gray Text/Weak; Error and Disabled switch to Medium/Bold.
+ */
+.dropdown[data-variant='field'] .trigger {
+  padding: var(--space-12);
+  gap: var(--space-8);
+  font-weight: 600;
+}
+.dropdown[data-variant='field']:is([data-error], [data-disabled]) .trigger {
+  font-weight: 700;
+}
+/* :where keeps this below the state colors (error, disabled, selected) */
+.dropdown:where([data-variant='field']) .trigger {
+  --fg: var(--color-gray-text-weak);
+}
+
+/*
+ * button / icon: Figma's three drop down button families, each in Large / Medium / Small (data-size):
+ *   Drop Down Button (text): Large 56:936, Medium 478:1190, Small 3584:1718
+ *   Drop Down Icon Button (icon only): Large 56:1083, Medium 3595:3716, Small 3595:3747
+ *   Drop Down Icon + Label Button (`button` with `icon`): Large 56:1075, Medium 3595:4477, Small 3595:4555
+ * Large: 24px all round, 12px before the chevron, Heading 4 Bold, 28px icon (76px).
+ * Medium: text 12px all round, 8px before the chevron, Medium/Semi-Bold (44px); with an icon 8 / 12 and a 28px icon.
+ * Small: 8px all round, 4px gaps, 8px corners, Tiny/Medium, 16px icon and chevron (32px).
+ * The icon and chevron sizes are set in Dropdown.tsx.
+ */
+.dropdown[data-size='large']:where([data-variant='button'], [data-variant='icon']) .trigger {
+  padding: var(--space-24);
+  gap: var(--space-12);
+}
+.dropdown[data-size='large']:where([data-variant='button']) .trigger {
+  font-size: var(--font-size-heading-4);
+  line-height: var(--line-height-heading-4);
+  font-weight: 700;
+}
+.dropdown[data-size='medium']:where([data-variant='button']) .trigger {
+  padding: var(--space-12);
+  gap: var(--space-8);
+  font-weight: 600;
+}
+.dropdown[data-size='medium'] .trigger:where(:has(.icon)) {
+  padding: var(--space-8) var(--space-12);
+}
+.dropdown[data-size='medium']:where([data-variant='icon']) .trigger {
+  gap: var(--space-8);
+}
+.dropdown[data-size='medium']:where([data-variant='button']):is([data-error], [data-disabled]) .trigger {
+  font-weight: 700;
+}
+.dropdown[data-size='small']:where([data-variant='button'], [data-variant='icon']) .trigger {
+  padding: var(--space-8);
+  gap: var(--space-4);
+  border-radius: var(--radius-8);
+  font-size: var(--font-size-tiny);
+  line-height: var(--line-height-tiny);
+  font-weight: 500;
+}
+/* Icon + Label: 8px between the icon and the text (4px in Small) */
+.dropdown[data-size='small'] .value {
+  gap: var(--space-4);
+}
+/* Text buttons use Gray Text/Weak; Icon + Label uses strong text (Figma binds Gray Fill/Strong to it) */
+/* :where keeps the variant text colors below the state colors */
+.dropdown:where([data-variant='button']) .trigger {
+  --fg: var(--color-gray-text-weak);
+}
+.dropdown:where([data-variant='button']) .trigger:where(:has(.icon)) {
+  --fg: var(--color-gray-text-strong);
+}
+
+/* ---------- States ---------- */
+
+.dropdown[data-light] .trigger:is([data-readonly] *, :not(:hover, :active, :focus-visible)) {
+  --bg: var(--color-gray-fill-press);
+}
+/* Not inside a read-only region ([data-readonly], e.g. a record before Edit): there the field doesn't react until Edit */
+.trigger:not([data-readonly] *):hover {
+  --bg: var(--color-gray-fill-hover);
+}
+.trigger:not([data-readonly] *):active {
+  --bg: var(--color-gray-fill-press);
+  --ring: var(--color-gray-stroke-weaker);
+  --ring-w: var(--stroke-width-2);
+}
+/* Not in Figma: while the menu is open the button keeps a 2px outline */
+.trigger[aria-expanded='true'] {
+  --bg: var(--color-gray-fill-hover);
+  --ring: var(--color-gray-stroke-weaker);
+  --ring-w: var(--stroke-width-2);
+}
+/* Required: the same teal line as a required TextInput (Brand Teal Stroke/Weak, as in Figma) */
+.dropdown[data-required] .trigger {
+  --ring: var(--color-brand-teal-stroke-weak);
+  --ring-w: var(--stroke-width-2);
+}
+.dropdown .trigger:focus-visible {
+  --bg: var(--color-gray-fill-hover);
+  --ring: var(--color-gray-stroke-weaker);
+  --ring-w: var(--stroke-width-4);
+}
+.dropdown[data-error] .trigger {
+  --bg: var(--color-semantic-fill-error-weakest);
+  --fg: var(--color-semantic-text-error);
+  --icon: var(--color-semantic-fill-error-strongest);
+}
+/* Selected (the `selected` prop): Button Small's Selected look, kept while hovered or open */
+.dropdown[data-selected] .trigger {
+  --bg: var(--color-brand-teal-fill-weaker);
+  --fg: var(--color-gray-text-strong);
+  --ring: var(--color-brand-teal-stroke-weak);
+  --ring-w: var(--stroke-width-2);
+}
+.dropdown[data-selected] .trigger:focus-visible {
+  --ring-w: var(--stroke-width-4);
+}
+/* Not inside a read-only region ([data-readonly], e.g. a record before Edit): there a disabled field keeps its normal look */
+.dropdown .trigger:disabled:not([data-readonly] *) {
+  --bg: var(--color-gray-fill-disabled);
+  --fg: var(--color-gray-text-disabled);
+  --icon: var(--color-gray-fill-disabled);
+  --ring-w: 0px;
+  cursor: not-allowed;
+}
+
+/* ---------- Menu ---------- */
+
+.popup {
+  position: absolute;
+  top: calc(100% + var(--space-4));
+  left: 0;
+  z-index: 10;
+  min-width: 100%;
+  max-height: 320px; /* about six rows; a component dimension with no token */
+  overflow-y: auto;
+  /* The list inside uses the ••• menu frame (ListBox `menu`), so the popup rounds to match */
+  border-radius: var(--radius-12);
+  background: var(--color-surfaces-overlay);
+  box-shadow: var(--shadow-drop);
+}
+.dropdown:not([data-variant='field']) .popup {
+  min-width: 200px; /* Figma ListViews width */
+}
+.dropdown[data-placement='above'] .popup {
+  top: auto;
+  bottom: calc(100% + var(--space-4));
+}
+
+/*
+ * The open menu looks like the app's other small menus (ContextMenu: the account menu, row ••• menus): a rounded
+ * Surfaces/Overlay panel (Figma Drop Down Menu) with the drop shadow. The inset (16px) and the 8px between rows come
+ * from ListBox `menu`, shared with every popup menu; here the rows get Large text and the Context Menu's hover / press
+ * fills, and a selected option keeps a teal tint. ListBox's page-list look (Figma List View) stays in ListBox
+ * itself; this only restyles it inside a Dropdown. Doubled class: outranks ListBox's own rules whatever the
+ * CSS order.
+ */
+.popup.popup {
+  box-sizing: border-box;
+  border-radius: var(--radius-12);
+  background: var(--color-surfaces-overlay);
+}
+.popup.popup [role='listbox'] {
+  background: transparent;
+  box-shadow: none;
+}
+.popup.popup [role='option'] {
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-8);
+  font-size: var(--font-size-large);
+  line-height: var(--line-height-large);
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+.popup.popup [role='option']:not([aria-disabled='true'], [data-error]) {
+  --bg: transparent;
+}
+.popup.popup [role='option']:not([aria-disabled='true'], [data-error]):is(:hover, :focus-visible) {
+  --bg: var(--color-gray-fill-hover);
+}
+.popup.popup [role='option']:not([aria-disabled='true'], [data-error]):active {
+  --bg: var(--color-gray-fill-press);
+}
+.popup.popup [role='option'][aria-selected='true']:not([data-type='checkbox'], [aria-disabled='true']) {
+  --bg: var(--color-brand-teal-fill-weaker);
+}
+@media (prefers-reduced-motion: reduce) {
+  .popup.popup [role='option'] {
+    transition: none;
+  }
+}
+
+/*
+ * ---------- chips (Menu Options / Chips, 2676:6014) ----------
+ * A 16px inset all round, chips 8px apart both ways, no stroke. The set's own fill is Surfaces/Overlay (`plain`, the
+ * Filter Chip's Press - Alt); `brand` is the Filter Chip's Press, which overrides it to Brand Teal Fill/Weaker.
+ * The error and disabled fills are not in Figma.
+ */
+.chips {
+  --chips-bg: var(--color-brand-teal-fill-weaker);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-8);
+  margin: 0;
+  padding: var(--space-16);
+  list-style: none;
+  background: var(--chips-bg);
+}
+.chips[data-appearance='plain'] {
+  --chips-bg: var(--color-surfaces-overlay);
+}
+.chips[data-error] {
+  --chips-bg: var(--color-semantic-fill-error-weakest);
+}
+.chips[data-disabled] {
+  --chips-bg: var(--color-gray-fill-disabled);
+}
+/*
+ * none (Filter Chip `Press - No Panel`): just the chips, wrapping with their 8px gap; no panel fill or padding. Error and
+ * disabled add no box either: the field shows those states, and disabled chips use their own disabled fill.
+ */
+.chips[data-appearance='none'] {
+  --chips-bg: transparent;
+  padding: 0;
+}
+
+/* Chip Tiny / Icon Right (teal pill), drawn here because the Chip component lives elsewhere */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-8) var(--space-4) var(--space-12);
+  border: 0;
+  border-radius: var(--radius-40);
+  background: var(--color-brand-teal-fill-strong);
+  /* Figma uses Foundation/Solid/White for text and icons on brand fills; there is no semantic token */
+  color: var(--color-foundation-solid-white);
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-tiny);
+  line-height: var(--line-height-tiny);
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+}
+.chip:not([data-readonly] *):hover {
+  background: var(--color-brand-teal-fill-hover);
+}
+.chip:not([data-readonly] *):active {
+  background: var(--color-brand-teal-fill-press);
+}
+.chip:focus-visible {
+  box-shadow: inset 0 0 0 var(--stroke-width-2) var(--color-gray-stroke-weaker);
+}
+.chip:disabled:not([data-readonly] *) {
+  background: var(--color-brand-teal-fill-disabled);
+  cursor: not-allowed;
+}
+
+/* Hover animation (not in Figma): state colors fade in and out instead of switching instantly */
+.trigger,
+.chip {
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .trigger,
+  .chip {
+    transition: none;
+  }
+}
+
+/* In a read-only region ([data-readonly], e.g. a record before Edit) the field is locked and doesn't react: a plain arrow */
+[data-readonly] :is(.trigger, .chip) {
+  cursor: default;
+}

@@ -1,0 +1,138 @@
+/* Values come from the Figma "Editable Cell" set. */
+.cell {
+  --bg: var(--color-gray-fill-weaker);
+  --ring: transparent;
+  --ring-w: 0px;
+  --text: var(--color-gray-text-strong);
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  box-sizing: border-box;
+  width: 100%;
+  /* 120px wide in Figma's set; fills its table column here, as in the Inventory screens */
+  min-width: 0;
+  padding: var(--space-12);
+  border-radius: var(--radius-12);
+  background: var(--bg);
+  box-shadow: inset 0 0 0 var(--ring-w) var(--ring);
+  color: var(--text);
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-medium);
+  line-height: var(--line-height-medium);
+  font-weight: 400;
+}
+
+.value,
+.field {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.field {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  outline: none;
+  appearance: none;
+}
+/*
+ * Select: like the input, the cell fills its table column (Figma Inventory › printer Default Use, Nov 2026); a long
+ * value ellipsizes. The button is the cell's content and carries its padding, so the whole cell (icon area included)
+ * is clickable; the icon sits over the button's right padding.
+ */
+.cell[data-type='select'] {
+  padding: 0;
+}
+.cell[data-type='select'] .field {
+  display: block;
+  min-width: 0;
+  padding: var(--space-12) calc(var(--space-12) + var(--space-16) + var(--space-4)) var(--space-12) var(--space-12);
+  text-align: start;
+  cursor: pointer;
+}
+.cell[data-type='select'] .field .value {
+  display: block;
+}
+.cell[data-type='select'] .icon {
+  position: absolute;
+  top: 50%;
+  right: var(--space-12);
+  transform: translateY(-50%);
+}
+/*
+ * The select's menu (with Dropdown's .popup look): a popover in the top layer, anchored to the cell (EditableCell.tsx
+ * sets anchor-name on the cell and position-anchor here). 4px under the cell's left edge, at least as wide as the
+ * cell, below it unless it wouldn't fit (then above, flipping the gap too). The browser keeps it on the cell while the
+ * page or a table scrolls. Doubled class: outranks .popup's absolute placement and the popover's default styles.
+ */
+.menu.menu {
+  position: fixed;
+  inset: auto;
+  top: anchor(bottom);
+  left: anchor(left);
+  min-width: anchor-size(width);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  border: 0;
+  color: var(--color-gray-text-strong);
+  position-try-fallbacks: flip-block;
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.icon {
+  margin-left: auto;
+  color: var(--color-gray-fill-strong);
+  pointer-events: none;
+}
+
+/* States */
+/* Not inside a read-only region ([data-readonly], e.g. a record before Edit): there the field doesn't react until Edit */
+.cell:is([data-type='input'], [data-type='select']):not([data-readonly] *):hover {
+  --bg: var(--color-gray-fill-hover);
+}
+/* Figma has no focus state; the input-family focus ring keeps keyboard focus visible (and stays while the select's
+   menu is open, since focus is then in the menu) */
+.cell:focus-within,
+.cell[data-open] {
+  --bg: var(--color-gray-fill-hover);
+  --ring: var(--color-gray-stroke-weaker);
+  --ring-w: var(--stroke-width-2);
+}
+.cell[data-error] {
+  --ring: var(--color-semantic-stroke-error-strong);
+  /* Figma uses an unbound 1.5px stroke; the nearest token is 2px */
+  --ring-w: var(--stroke-width-2);
+}
+/*
+ * Not inside a read-only region ([data-readonly]): there every field is locked, so a read-only cell looks like the rest
+ * and only stands out once the region can be edited
+ */
+.cell[data-type='read-only']:not([data-readonly] *) {
+  --bg: var(--color-gray-fill-press);
+  --text: var(--color-gray-text-weak);
+}
+/* Not inside a read-only region ([data-readonly], e.g. a record before Edit): there a disabled field keeps its normal look */
+.field:disabled:not([data-readonly] *) {
+  color: var(--color-gray-text-disabled);
+  cursor: not-allowed;
+}
+
+/* In a read-only region ([data-readonly], e.g. a record before Edit) the field is locked and doesn't react: a plain arrow */
+[data-readonly] .cell {
+  cursor: default;
+}
