@@ -29,6 +29,12 @@
 .row[data-depth] {
   margin-left: var(--space-32);
 }
+/* Phone view: a shallower indent leaves the child labels more room */
+@media (max-width: 899px) {
+  .row[data-depth] {
+    margin-left: var(--space-16);
+  }
+}
 .row:hover {
   --row-bg: var(--color-gray-fill-hover);
 }

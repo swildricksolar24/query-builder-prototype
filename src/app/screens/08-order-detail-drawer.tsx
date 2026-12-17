@@ -10,7 +10,9 @@ import { Timeline } from '../../components/Timeline/Timeline';
 import { badgeColor, docStatusTone, formatKw, formatLongDate, formatMoney, getOrder, type Order } from '../data/orders';
 import { useFlowState } from '../prototype/store';
 import { showToast } from '../prototype/toast';
+import { PHONE_QUERY } from '../shell/AppShell';
 import { SidePanel } from '../shell/SidePanel';
+import { useMediaQuery } from '../shell/useMediaQuery';
 import { LiveOrdersScreen, StatusBadge, useOrdersView } from './07-live-orders-table';
 import styles from './08-order-detail-drawer.module.css';
 
@@ -166,6 +168,8 @@ function Activity({ order }: { order: Order }) {
 /* ---------- the drawer ---------- */
 
 function OrderDrawer({ order, onClose, onPrev, onNext }: { order: Order; onClose: () => void; onPrev?: () => void; onNext?: () => void }) {
+  // Phone view: small buttons keep Order notes, Close and Open in Solarsoft on one line
+  const footerSize = useMediaQuery(PHONE_QUERY) ? 'small' : 'medium';
   const [tab, setTab] = useState<DrawerTab>('overview');
   const [notesOpen, setNotesOpen] = useState(false);
   const [notes, setNotes] = useFlowState<Record<string, string>>('08.notes', {});
@@ -243,16 +247,16 @@ function OrderDrawer({ order, onClose, onPrev, onNext }: { order: Order; onClose
       </div>
 
       <footer className={styles.footer}>
-        <Button variant="text" size="medium" aria-expanded={notesOpen} onClick={() => setNotesOpen(o => !o)}>
+        <Button variant="text" size={footerSize} aria-expanded={notesOpen} onClick={() => setNotesOpen(o => !o)}>
           Order notes
         </Button>
         <span className={styles.spacer} />
-        <Button variant="outline" size="medium" onClick={onClose}>
+        <Button variant="outline" size={footerSize} onClick={onClose}>
           Close
         </Button>
         <Button
           variant="brand"
-          size="medium"
+          size={footerSize}
           onClick={() => showToast(`Order ${order.id} would open in Solarsoft`, { type: 'info', body: 'Solarsoft isn’t part of this prototype.' })}
         >
           Open in Solarsoft ↗

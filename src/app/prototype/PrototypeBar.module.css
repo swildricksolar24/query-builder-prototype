@@ -26,4 +26,8 @@
     left: var(--space-8);
     bottom: var(--space-8);
   }
+  /* The 06 panel and 08 drawer are full width on a phone: sit above their footer buttons */
+  :global(body:has([aria-modal='true'])) .bar {
+    bottom: var(--space-80);
+  }
 }
