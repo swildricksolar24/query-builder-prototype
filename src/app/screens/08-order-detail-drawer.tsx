@@ -6,7 +6,7 @@ import { CardLarge } from '../../components/Cards/Cards';
 import { IconButton } from '../../components/IconButton/IconButton';
 import { Tabs } from '../../components/Tabs/Tabs';
 import { TextArea } from '../../components/TextArea/TextArea';
-import { Timeline } from '../../components/Timeline/Timeline';
+import { StatusTimeline } from '../../components/StatusTimeline/StatusTimeline';
 import { badgeColor, docStatusTone, formatKw, formatLongDate, formatMoney, getOrder, type Order } from '../data/orders';
 import { useFlowState } from '../prototype/store';
 import { showToast } from '../prototype/toast';
@@ -49,21 +49,9 @@ function Lines({ lines, caption }: { lines: string[]; caption?: string }) {
   );
 }
 
-/** Figma "Status timeline": the order's events on Volt's Timeline, each step a title over its "when · who" line. */
-function StatusTimeline({ order }: { order: Order }) {
-  const waiting = order.timeline.findIndex(e => e.tone === 'gray');
-  return (
-    <Timeline
-      label={`Status timeline of order ${order.id}`}
-      current={waiting === -1 ? order.timeline.length : waiting}
-      steps={order.timeline.map(e => (
-        <span className={styles.step}>
-          <span className={e.tone === 'red' ? styles.stepAlert : undefined}>{e.title}</span>
-          <span className={`text-tiny-regular ${styles.stepMeta}`}>{e.meta}</span>
-        </span>
-      ))}
-    />
-  );
+/** Figma "Status timeline" (19:2441): the order's events, top to bottom. */
+function OrderTimeline({ order }: { order: Order }) {
+  return <StatusTimeline label={`Status timeline of order ${order.id}`} events={order.timeline} />;
 }
 
 /* ---------- tabs ---------- */
@@ -72,7 +60,7 @@ function Overview({ order }: { order: Order }) {
   return (
     <>
       <CardLarge title="Status timeline" headingLevel={3}>
-        <StatusTimeline order={order} />
+        <OrderTimeline order={order} />
       </CardLarge>
       <CardLarge title="Key facts" headingLevel={3}>
         <Facts

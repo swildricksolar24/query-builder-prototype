@@ -64,19 +64,6 @@
   background: var(--color-surfaces-base);
 }
 
-/* Status timeline: each step is the event over its "when · who" line */
-.step {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-.stepAlert {
-  color: var(--color-semantic-text-error);
-}
-.stepMeta {
-  color: var(--color-gray-text-weak);
-}
-
 /* Key facts: two columns of label over value */
 .facts {
   display: grid;

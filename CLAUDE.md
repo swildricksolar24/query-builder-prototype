@@ -78,10 +78,11 @@ These are built in Volt's style: a CSS Module on Volt tokens, composing Volt com
 | FilterEditor | `15:1825` | 05's inline filter form: Field, Condition and Value as Volt Dropdowns or a TextInput, then Cancel and Add / Update. |
 | MenuTreeRow | `11:920` | One draggable row of 01's App menu tree: a drag handle (or lock), an icon, a label over its path, a New / Hidden Tag, and a ••• IconButton that opens a ContextMenu. Volt's ListBox options can't hold a handle or a command menu. |
 | StepList | `12:1697` | 04's vertical list of six model steps with subtitles (done / current / to do). Volt's Timeline is horizontal and its JumpLinks a single row. On a phone it becomes one row that scrolls sideways. |
+| StatusTimeline | `19:2441` | 08's vertical status timeline: one coloured dot per event (teal, green, amber, red, gray) on a gray rail, with a bold title over its "when · who" line. Volt's Timeline runs left to right only. |
 
 Volt gaps the screens work around, to raise in hub360 rather than patch here:
 - Status has only an orange or gray dot, and Tag only teal, so coloured statuses (Approved, Pending, Ready…) use Badge pills. Gray statuses use the black Badge.
-- Volt has no key icon. Timeline is horizontal only, so 08's timeline runs left to right. TextInput and Dropdown have no hint prop.
+- Volt has no key icon. Timeline is horizontal only (08 uses StatusTimeline instead). TextInput and Dropdown have no hint prop.
 
 ## Screen 05 behaviour (the query builder)
 
