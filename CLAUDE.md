@@ -11,7 +11,8 @@ Query Builder is a clickable design prototype of the Hub 360 **Query Builder flo
 - Screens: Figma [DB](https://www.figma.com/design/mGnZs7jlgChj7VYOQs93Ph/DB?node-id=11-768) (file key `mGnZs7jlgChj7VYOQs93Ph`), section `11:768` "Hub 360 · Query Builder flow — v2 redesign": eight 1440×900 frames, listed in the table below.
   - The DB file's own v2 components (`10:768`) and the v1 flow (`4:2`, `3:2`) are not built. Volt components stand in for them.
 - The design is web only and light only (`<html data-theme="light">`). The phone view (below 900px) is the prototype's own: the nav rails become a drawer and pages stack.
-- Not a git remote yet: local repository only. Don't create a GitHub repo or push unless asked.
+- Git remote: `origin` → https://github.com/swildricksolar24/query-builder-prototype, branch `main`.
+- Live site: every push to `main` runs `.github/workflows/pages.yml` (type check, then build) and publishes to GitHub Pages — prototype at https://swildricksolar24.github.io/query-builder-prototype/ (built with `APP_BASE=/query-builder-prototype/`; a copy of `index.html` is `404.html`, so deep links load) and Storybook at https://swildricksolar24.github.io/query-builder-prototype/storybook/. A type error stops the deploy. Pages needs the repo to be public on GitHub's free plan. (In Git Bash, build with `MSYS_NO_PATHCONV=1` or the base path gets rewritten as a Windows folder.)
 
 | Code | Screen | Figma | Route |
 | --- | --- | --- | --- |
